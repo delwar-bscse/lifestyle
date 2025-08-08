@@ -89,7 +89,7 @@ const EditPackageSubscriptionSuspense = () => {
                 <FormItem>
                   <FormLabel className="text-gray-600 text-lg">Title</FormLabel>
                   <FormControl>
-                    <Input placeholder="Package headline" {...field} />
+                    <Input placeholder="Enter title" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -104,9 +104,9 @@ const EditPackageSubscriptionSuspense = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-gray-600 text-lg">Type</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select  onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="w-full">
+                        <SelectTrigger variant="borderblack" className="w-full h-12 py-3">
                           <SelectValue placeholder="Select type" />
                         </SelectTrigger>
                       </FormControl>
@@ -142,7 +142,7 @@ const EditPackageSubscriptionSuspense = () => {
               <div className="flex items-center gap-2">
                 <Input id="terms" placeholder="" value={benefitInput} onChange={e => setBenefitInput(e.target.value)} />
                 <span
-                  className="border-2 border-gray-400 cursor-pointer p-1 rounded-md"
+                  className="border-2 border-gray-400 cursor-pointer p-2 rounded-md"
                   onClick={() => {
                     if (benefitInput.trim()) {
                       setBenefits([...benefits as string[], benefitInput.trim()]);

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "@/components/layout/Sidebar";
-import Header from "@/components/layout/Header";
-import { Toaster } from "@/components/ui/sonner"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,20 +27,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="flex">
-          <section className="w-[320px]">
-            <Sidebar />
-          </section>
-          <div className="flex-1">
-            <header className="h-20">
-              <Header />
-            </header>
-            <main className="bg-gray-100 overflow-y-auto hide-scrollbar" style={{ height: "calc(100vh - 80px)" }}>
-              {children}
-            </main>
-            <Toaster />
-          </div>
-        </div>
+        {children}
       </body>
     </html>
   );

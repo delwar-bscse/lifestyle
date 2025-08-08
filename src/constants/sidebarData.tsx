@@ -3,6 +3,12 @@ import React from "react";
 import { FaRegUserCircle } from "react-icons/fa";
 import { LuTarget } from "react-icons/lu";
 import { LuLayoutDashboard } from "react-icons/lu";
+import { FaUserDoctor } from "react-icons/fa6";
+import { PiUserListBold } from "react-icons/pi";
+import { MdLocalHospital } from "react-icons/md";
+import { BiSolidMessageSquareEdit } from "react-icons/bi";
+import { MdOutlinePrivacyTip } from "react-icons/md";
+import { MdOutlinePassword } from "react-icons/md";
 
 export type TMenuItem = {
   id: number;
@@ -27,19 +33,19 @@ export const sidebarData: TMenuItem[] = [
   },
   {
     id: 3,
-    icon: <FaRegUserCircle />,
+    icon: <FaUserDoctor />,
     title: "Doctor List",
     label: "/doctor-list",
   },
   {
     id: 4,
-    icon: <FaRegUserCircle />,
+    icon: <PiUserListBold />,
     title: "Subscriber List",
     label: "/subscriber-list",
   },
   {
     id: 5,
-    icon: <FaRegUserCircle />,
+    icon: <MdLocalHospital />,
     title: "Health Category",
     label: "/health-category",
   },
@@ -51,19 +57,19 @@ export const sidebarData: TMenuItem[] = [
   },
   {
     id: 7,
-    icon: <FaRegUserCircle />,
+    icon: <MdOutlinePrivacyTip />,
     title: "Privacy Policy",
     label: "/privacy-policy",
   },
   {
     id: 8,
-    icon: <FaRegUserCircle />,
+    icon: <BiSolidMessageSquareEdit />,
     title: "Terms & Condition",
     label: "/terms-and-condition",
   },
   {
     id: 9,
-    icon: <FaRegUserCircle />,
+    icon: <MdOutlinePassword />,
     title: "Change Password",
     label: "/change-password",
   }

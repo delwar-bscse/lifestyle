@@ -43,10 +43,10 @@ const Sidebar = () => {
             <Link
               href={item?.label}
               key={item.id}
-              className={`flex gap-2 items-center py-3 px-4 transition-colors duration-300 cursor-pointer ${isItemActive ? 'bg-clr text-white' : 'bg-white text-gray-700'}`}
+              className={`flex gap-2 items-center py-2 px-4 transition-colors duration-300 cursor-pointer ${isItemActive ? 'bg-clr text-white' : 'bg-white text-gray-700'}`}
             >
               <span className='font-semibold text-2xl'>{item.icon}</span>
-              <span className='font-semibold text-xl'>{item.title}</span>
+              <span className='text-lg'>{item.title}</span>
             </Link>
           );
         })}
@@ -57,7 +57,7 @@ const Sidebar = () => {
           <span className='font-bold text-2xl'>
             <MdLogout />
           </span>
-          <span className='font-bold text-xl text-gray-700'>Log Out</span>
+          <span className='font-semibold text-lg text-gray-700'>Log Out</span>
         </button>
       </div>
     </div>
