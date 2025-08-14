@@ -1,3 +1,4 @@
+import { Toaster } from "sonner";
 
 
 
@@ -10,6 +11,7 @@ export default function AuthLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </div>
       </div>
+      <Toaster />
     </div>
   );
 }

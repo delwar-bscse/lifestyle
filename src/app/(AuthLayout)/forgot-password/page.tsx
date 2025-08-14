@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 // Schema
 const contactUsFormSchema = z
@@ -41,7 +42,11 @@ const ForgotPassword = () => {
   });
 
   function onSubmit(data: ContactUsFormValues) {
-    console.log("Submitted Data:", data);
+    const payload = {
+      email: data.email
+    };
+    toast.success("Email sent successfully!");
+    console.log("Submitted Data:", payload);
     router.push("/verify-otp");
   }
 

@@ -64,8 +64,13 @@ const EditPackageSubscriptionSuspense = () => {
 
   async function onSubmit(data: ContactUsFormValues) {
     toast.success("Message send successfully!");
-    console.log("Submitted Data:", data);
-
+    const payload = {
+      title: data.title,
+      type: data.type,
+      price: data.price,
+      benefits: benefits ?? []
+    }
+    console.log("Submitted Data:", payload);
   }
 
   return (

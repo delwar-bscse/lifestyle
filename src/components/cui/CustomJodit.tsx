@@ -4,27 +4,26 @@
 import { myFetch } from "@/utils/myFetch";
 import JoditEditor from "jodit-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const CustomJodit = () => {
   const pathname = usePathname();
-  const editor = useRef(null);
   const [content, setContent] = useState("");
 
 
 
   const getContent = async () => {
     toast.loading("Fetching...", { id: "fetch" });
-    const res = await myFetch(`/setting`, {
+
+    const res = await myFetch(`/${pathname.split("/")[1]}`, {
       method: "GET",
     })
     console.log(res);
     if (res?.data) {
-      if (pathname.endsWith("/terms-and-condition")) setContent(res?.data?.termsOfService);
-      if (pathname.endsWith("/privacy-policy")) setContent(res?.data?.privacyPolicy);
+      setContent(res?.data);
       toast.success("Fetched successfully!", { id: "fetch" });
-    }else{
+    } else {
       toast.error(res?.message || "Failed to fetch!", { id: "fetch" });
     }
   };
@@ -32,22 +31,11 @@ const CustomJodit = () => {
   const handleOnSave = async () => {
     toast.loading("Updating...", { id: "update" });
     console.log(content);
-    let payload
+  
 
-    if (pathname.endsWith("/terms-and-condition")) {
-      payload = {
-        termsOfService: content
-      }
-    }
-    if (pathname.endsWith("/privacy-policy")) {
-      payload = {
-        privacyPolicy: content
-      }
-    }
-
-    const res = await myFetch(`/setting`, {
+    const res = await myFetch(`/${pathname.split("/")[1]}`, {
       method: "PATCH",
-      body: payload,
+      body: content,
     });
     console.log(res);
     if (res?.data) {
@@ -67,7 +55,6 @@ const CustomJodit = () => {
     <>
       <div className="">
         <JoditEditor
-          ref={editor}
           value={content}
           config={{ readonly: false, height: 600 }}
           onBlur={(newContent) => setContent(newContent)}

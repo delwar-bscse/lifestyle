@@ -43,7 +43,11 @@ const CreateCategory = () => {
 
   // ✅ Submit Handler
   async function onSubmit(data: CreateIndustryValues) {
-    console.log("Submitted Data:", data);
+    const payload = {
+      name: data.name,
+      image: data.image
+    }
+    console.log("Submitted Data:", payload);
     toast.success("Industry created successfully");
   }
 
@@ -61,7 +65,7 @@ const CreateCategory = () => {
                   <FormControl>
                     <Input
                       type="text"
-                      placeholder="Enter Industry Name"
+                      placeholder="Enter Category Name"
                       className="bg-gray-200 h-12"
                       {...field}
                     />
@@ -99,7 +103,7 @@ const CreateCategory = () => {
               disabled={form.formState.isSubmitting}
               className="block w-full max-w-40 mx-auto text-base md:text-lg py-2 h-12 bg-[#836AB1]"
             >
-              {form.formState.isSubmitting ? "Submitting..." : "Add Industry"}
+              {form.formState.isSubmitting ? "Submitting..." : "Add Category"}
             </Button>
           </div>
         </form>

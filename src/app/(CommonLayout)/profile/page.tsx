@@ -22,6 +22,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { formatImagePath } from "@/utils/formatImagePath";
 import { MdCameraAlt } from "react-icons/md";
+import { userImg } from "@/assets/assets";
+
 
 // Schema
 const profileFormSchema = z.object({
@@ -34,15 +36,16 @@ const profileFormSchema = z.object({
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
 const defaultValues: Partial<ProfileFormValues> = {
-  name: "",
-  email: "",
-  phone: "",
+  name: "M D Hossain",
+  email: "delwarbscse@gmail.com",
+  phone: "+8801821684870",
 };
 
 const Profile = () => {
-  const [imgUrl, setImgUrl] = useState<string | null>(null);
+  const [imgUrl, setImgUrl] = useState<string | null>(userImg.src);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [isMounted, setIsMounted] = useState(false);
+
 
   const getProfile = async () => {
     const res = await myFetch("/users/me");

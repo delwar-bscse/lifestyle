@@ -41,7 +41,7 @@ const Subscriptions = () => {
           <span className='text-2xl font-semibold text-gray-700 group-hover:text-gray-500 transition-colors duration-300'>User Subscription Details</span>
         </button>
         <Link href={`/subscription/subscription`} className='text-center bg-clr hover:bg-clr/90 text-white font-semibold px-4 py-2 transitionClr'>
-          Create Subscription
+          Add Subscription
         </Link>
       </div>
       <div className='bg-clr text-white p-8 inline-block space-y-3'>

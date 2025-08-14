@@ -53,7 +53,11 @@ const Login = () => {
   });
 
   async function onSubmit(data: ContactUsFormValues) {
-    console.log("Submitted Data:", data);
+    const payload = {
+      email: data.email,
+      password: data.password
+    }
+    console.log("Submitted Data:", payload);
     toast.success("Login successful!");
     router.push("/");
   }
@@ -63,7 +67,7 @@ const Login = () => {
     <>
 
       <div className="flex items-center justify-center py-8">
-        <Image src={logo} width={200} height={30} alt="dashboard" className="w-[200px] h-[68px]" />
+        {logo && <Image src={logo} width={200} height={30} alt="dashboard" className="w-[200px] h-[68px]" />}
       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

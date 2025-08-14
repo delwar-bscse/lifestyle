@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form";
 import { useRouter } from "next/navigation";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { toast } from "sonner";
 
 // Schema
 const contactUsFormSchema = z
@@ -38,7 +39,11 @@ const VerifyOtp = () => {
   });
 
   function onSubmit(data: ContactUsFormValues) {
-    console.log("Submitted Data:", data);
+    const payload = {
+      otp: data.verifyOtp
+    }
+    console.log("Submitted Data:", payload);
+    toast.success("OTP verified successfully!");
     router.push("/reset-password");
   }
 

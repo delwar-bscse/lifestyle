@@ -16,8 +16,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { myFetch } from "@/utils/myFetch";
 import { toast } from "sonner";
 
 // Schema
@@ -48,8 +46,8 @@ const defaultValues: Partial<ContactUsFormValues> = {
 };
 
 function ChangePassword() {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const form = useForm<ContactUsFormValues>({
@@ -59,23 +57,13 @@ function ChangePassword() {
   });
 
   async function onSubmit(data: ContactUsFormValues) {
-    toast.loading("Changing Password...", { id: "changePassword" });
-    console.log("Submitted Data:", data);
     const payload = {
       oldPassword: data.oldPassword,
       newPassword: data.newPassword
     }
-    const res = await myFetch(`/auth/change-password`, {
-      method: "PATCH",
-      body: payload,
-    })
-    console.log(res);
-    if(res?.success) {
-      toast.success("Password changed successfully!", { id: "changePassword" });
-      router.push("/login");
-    }else {
-      toast.error(res?.message || "Password change failed!", { id: "changePassword" });
-    }
+    console.log("Submitted Data:", payload);
+    toast.success("Password changed successfully!");
+    form.reset();
   }
 
   return (
@@ -122,16 +110,16 @@ function ChangePassword() {
                   <FormControl>
                     <div className="relative">
                       <Input
-                        type={showPassword ? "text" : "password"}
+                        type={showNewPassword ? "text" : "password"}
                         placeholder="Enter password"
                         className="pr-10"
                         {...field}
                       />
                       <div
                         className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-100 hover:text-gray-200 z-10"
-                        onClick={() => setShowPassword(prev => !prev)}
+                        onClick={() => setShowNewPassword(prev => !prev)}
                       >
-                        {showPassword ? <EyeOff size={20} className="text-gray-400"/> : <Eye size={20} className="text-gray-400"/>}
+                        {showNewPassword ? <EyeOff size={20} className="text-gray-400"/> : <Eye size={20} className="text-gray-400"/>}
                       </div>
                     </div>
                   </FormControl>

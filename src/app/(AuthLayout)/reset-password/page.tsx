@@ -53,7 +53,12 @@ const ResetPassword = () => {
   });
 
   function onSubmit(data: ContactUsFormValues) {
-    console.log("Submitted Data:", data);
+    const payload = {
+      password: data.password,
+      confirmPassword: data.confirmPassword,
+
+    }
+    console.log("Submitted Data:", payload);
     router.push("/login");
   }
 

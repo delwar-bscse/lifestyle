@@ -9,8 +9,8 @@ import { RiDeleteBin5Line } from "react-icons/ri";
 import { toast } from 'sonner';
 
 const categories = [
-  {categoryName: "Health", categoryImage: userImg},
-  {categoryName: "Medicine", categoryImage: userImg},
+  { _id: "1", categoryName: "Health", categoryImage: userImg },
+  { _id: "2", categoryName: "Medicine", categoryImage: userImg },
 ]
 
 const healthCategory = () => {
@@ -21,6 +21,8 @@ const healthCategory = () => {
         method: "DELETE",
         tags: ["industry"],
       });
+
+      console.log(res);
 
       if (res.success) {
         toast.success(res.message);
@@ -37,16 +39,16 @@ const healthCategory = () => {
         <CreateCategory />
       </div>
       <div className='grid grid-cols-6 gap-4 py-4 '>
-        {categories?.map((category:any) => (
+        {categories?.map((category: any) => (
           <div key={category?._id} className='relative bg-white rounded-2xl my-2 flex items-center gap-2 customShadow p-4'>
             <div className='flex-1 flex flex-col items-center '>
               <div className='w-12 h-12 rounded-full overflow-hidden'>
-                <Image src={category?.categoryImage} width={100} height={100} alt={category?.name} />
+                <Image src={category?.categoryImage} width={100} height={100} alt={category?.name || "health-category"} />
               </div>
               <p className='text-gray-800'>{category?.categoryName}</p>
             </div>
             <span onClick={handleDelete(category?._id)} className='absolute top-2 right-2 text-red-500 hover:text-red-700 cursor-pointer'>
-              <RiDeleteBin5Line className='text-2xl'/>
+              <RiDeleteBin5Line className='text-2xl' />
             </span>
           </div>
         ))}
