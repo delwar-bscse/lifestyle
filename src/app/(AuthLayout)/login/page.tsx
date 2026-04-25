@@ -65,9 +65,8 @@ const Login = () => {
 
   return (
     <>
-
       <div className="flex items-center justify-center py-8">
-        {logo && <Image src={logo} width={200} height={30} alt="dashboard" className="w-[200px] h-[68px]" />}
+        {logo && <Image src={logo} width={1200} height={800} alt="dashboard" className="w-auto h-[40px]" />}
       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

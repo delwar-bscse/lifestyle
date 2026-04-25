@@ -1,14 +1,14 @@
 "use client"
 
 import React from "react";
-import { TbReportMoney } from "react-icons/tb";
-import { PiUsersThree } from "react-icons/pi";
+import { FiUsers } from "react-icons/fi";
+import { FiDollarSign } from "react-icons/fi";
+import { FiShoppingCart } from "react-icons/fi";
 
 interface TData {
   totalUser: number;
-  totalDoctor: number;
-  totalSubscription: number;
   totalRevenue: number;
+  totalCategory: number;
 }
 
 
@@ -16,35 +16,31 @@ const GeneralState = () => {
 
   const overviewDatas: TData = {
     totalUser: 1130,
-    totalDoctor: 56,
-    totalSubscription: 984,
-    totalRevenue: 231220,
+    totalRevenue: 56,
+    totalCategory: 984,
   };
 
 
   return (
-    <div className="grid md:grid-cols-4 gap-6">
-      <SubComponent title="Total Creator" des={overviewDatas?.totalUser} icon={PiUsersThree} />
-      <SubComponent title="Total Brand" des={overviewDatas?.totalDoctor} icon={PiUsersThree} />
-      <SubComponent title="Total Subscription" des={overviewDatas?.totalSubscription + "+"} icon={PiUsersThree} />
-      <SubComponent title="Total Revenue" des={"$" + overviewDatas?.totalRevenue + "K"} icon={TbReportMoney} />
+    <div className="grid md:grid-cols-3 gap-6">
+      <SubComponent title="Total User" des={overviewDatas?.totalUser} icon={FiUsers} className="text-[#815146]" />
+      <SubComponent title="Total Revenue" des={overviewDatas?.totalRevenue} icon={FiDollarSign} className="text-[#00A63E]" />
+      <SubComponent title="Total Category" des={overviewDatas?.totalCategory} icon={FiShoppingCart} className="text-[#815146]" />
     </div>
   );
 };
 
-const SubComponent = ({ title, des, icon }: { title: string; des: string | number; icon: React.ElementType }) => {
+const SubComponent = ({ title, des, icon, className }: { title: string; des: string | number; icon: React.ElementType, className?: string }) => {
   return (
-    <div className="relative bg-white py-8 ps-6 flex gap-4 cursor-pointer h-44 overflow-hidden">
-      <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
-        {icon && React.createElement(icon, { className: "text-gray-500", size: 20 })}
+    <div className="relative bg-white py-8 ps-6 cursor-pointer h-44 overflow-hidden">
+      <div className="flex items-center justify-center gap-2">
+        {icon && React.createElement(icon, { className: `${className}`, size: 20 })}
+        <h2 className="text-center text-xl text-gray-500">{title}</h2>
       </div>
-      <div className="flex flex-col items-start gap-1">
-        <h2 className="text-center text-2xl font-semibold text-gray-500">{title}</h2>
-        <h3 className="text-center text-3xl font-bold text-gray-700">
-          {des}
-        </h3>
-      </div>
-      <div className="absolute -bottom-10 left-0  w-full h-20 rounded-full bg-clr/10"/>
+      <h3 className="text-center text-4xl font-bold text-gray-700 pt-2">
+        {des}
+      </h3>
+      <div className="absolute -bottom-10 left-0  w-full h-20 rounded-full bg-[#FEF8F3]" />
     </div>
   )
 }

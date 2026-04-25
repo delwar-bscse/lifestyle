@@ -33,8 +33,8 @@ const Sidebar = () => {
 
   return (
     <div className='px-4'>
-      <div className='w-full flex items-center justify-center py-2 cursor-pointer'>
-        {logo && <Image src={logo} width={200} height={30} alt="Evio Logo" className='w-[200px] h-[68px]' />}
+      <div className='w-full flex items-center justify-center pt-5 cursor-pointer'>
+        {logo && <Image src={logo} width={1200} height={800} alt="Evio Logo" className='w-auto h-[40px]' />}
       </div>
       <div className='flex flex-col gap-3 py-8'>
         {sidebarData?.map((item: TMenuItem) => {
@@ -43,7 +43,7 @@ const Sidebar = () => {
             <Link
               href={item?.label}
               key={item.id}
-              className={`flex gap-2 items-center py-2 px-4 transition-colors duration-300 cursor-pointer ${isItemActive ? 'bg-clr text-white' : 'bg-white text-gray-700'}`}
+              className={`flex gap-2 items-center py-2 px-4 transition-colors duration-300 cursor-pointer ${isItemActive ? 'bg-[#FCD074] text-white' : 'bg-white text-gray-700'}`}
             >
               <span className='font-semibold text-2xl'>{item.icon}</span>
               <span className='text-lg'>{item.title}</span>

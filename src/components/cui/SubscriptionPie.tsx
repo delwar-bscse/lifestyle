@@ -55,7 +55,7 @@ const SubscriptionPie = () => {
             cy="18"
             r="14"
             fill="none"
-            className="stroke-[#836AB1] text-primary"
+            className="stroke-[#FCC46A] text-primary"
             strokeWidth="6"
             strokeDasharray="100"
             strokeDashoffset={

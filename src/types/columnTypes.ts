@@ -4,5 +4,26 @@ export type TUser = {
   email: string
   number: string
   location: string
-  status: "Block" | "Active"
+  status: "Inactive" | "Active"
 }
+
+
+export type TSubscription = {
+  id: string;
+  name: string;
+  image: string;
+  email: string;
+  activeDate: string;
+  expireDate: string;
+  status: "Active" | "Inactive";
+};
+
+
+export type TSupport = {
+  id: string;
+  name: string;
+  image: string;
+  email: string;
+  date: string;
+  status: "Pending" | "Solved";
+};

@@ -39,7 +39,7 @@ const SalesTrackingChartSuspense = () => {
   return (
     <div className="bg-white rounded-2xl py-4">
       <div className="flex items-center justify-between mb-4 px-6 py-4">
-        <h2 className="text-2xl font-bold text-gray-700">Total Users</h2>
+        <h2 className="text-2xl font-bold text-gray-700">Subscriber Growth</h2>
         <div className="w-40">
           <CustomSelectOption selectOptions={selectOptionsRevenue} placeHolderValue="Select Year" queryKey="userDuration" />
         </div>
@@ -64,7 +64,7 @@ const SalesTrackingChartSuspense = () => {
           <Bar
             dataKey="users"
             stackId="a"
-            fill="#836AB1"
+            fill="#FCC46A"
             background={{ fill: '#D9D9D9' }}
             radius={[20, 20, 0, 0]} // Optional: rounded top corners
             barSize={28} // Make bars thinner

@@ -6,3 +6,15 @@ export const selectOptionsRevenue = [
   { value: "2029", label: "2029" },
   { value: "2030", label: "2030" },
 ];
+
+export const selectOptionsSubscription = [
+  { value: "all", label: "All" },
+  { value: "active", label: "Active" },
+  { value: "expired", label: "Expired" }
+];
+
+export const selectOptionsSupport = [
+  { value: "all", label: "All" },
+  { value: "pending", label: "Pending" },
+  { value: "replied", label: "Replied" }
+];

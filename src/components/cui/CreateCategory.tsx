@@ -1,115 +1,97 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import * as z from "zod";
+import React, { useState } from "react";
+import { useForm, SubmitHandler } from "react-hook-form";
+import { Upload } from "lucide-react"; // Optional: for the upload icon
 
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
-
-// ✅ Zod Schema
-const createIndustrySchema = z.object({
-  name: z.string().min(1, "Industry name is required"),
-  image: z
-    .any()
-    .refine(
-      (file) => file instanceof File && file.type.startsWith("image/"),
-      "Please upload a valid image file"
-    )
-    .optional(),
-});
-
-// ✅ Type
-type CreateIndustryValues = z.infer<typeof createIndustrySchema>;
-
-const defaultValues: Partial<CreateIndustryValues> = {
-  name: "",
+type CategoryFormData = {
+  categoryName: string;
+  icon: FileList;
 };
 
 const CreateCategory = () => {
-  const form = useForm<CreateIndustryValues>({
-    resolver: zodResolver(createIndustrySchema),
-    defaultValues,
-    mode: "onChange",
-  });
+  const [preview, setPreview] = useState<string | null>(null);
+  
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<CategoryFormData>();
 
-  // ✅ Submit Handler
-  async function onSubmit(data: CreateIndustryValues) {
-    const payload = {
-      name: data.name,
-      image: data.image
+  const onSubmit: SubmitHandler<CategoryFormData> = (data) => {
+    console.log("Form Data:", data);
+    // Handle your API logic here
+  };
+
+  // Optional: Handle image preview logic
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setPreview(URL.createObjectURL(file));
     }
-    console.log("Submitted Data:", payload);
-    toast.success("Industry created successfully");
-  }
+  };
 
   return (
-    <div className="w-full max-w-[1200px] p-4 rounded-lg shadow-md bg-white">
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="flex flex-col md:flex-row gap-4">
-            {/* Name */}
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem className="flex-1">
-                  <FormControl>
-                    <Input
-                      type="text"
-                      placeholder="Enter Category Name"
-                      className="bg-gray-200 h-12"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+    <div className="max-w-xl mx-auto p-6 bg-white rounded-lg">
+      {/* <h2 className="text-3xl font-bold text-[#7A4B3A] mb-6">Add Category</h2> */}
 
-            {/* Image */}
-            <FormField
-              control={form.control}
-              name="image"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input
-                        id="profileImgCtrl"
-                        type="file"
-                        accept="image/*"
-                        className="h-12 py-2"
-                        onChange={e => {
-                          field.onChange(e.target.files?.[0]);
-                        }}
-                      />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        {/* Upload Icon Section */}
+        <div>
+          <label className="block text-lg font-semibold text-gray-800 mb-2">
+            Upload Icon
+          </label>
+          <div className="relative border border-gray-300 rounded-xl hover:border-gray-400 transition-colors cursor-pointer group">
+            <input
+              type="file"
+              accept="image/*"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+              {...register("icon", { required: "Icon is required" })}
+              onChange={handleImageChange}
             />
-
-            {/* Submit */}
-            <Button
-              type="submit"
-              disabled={form.formState.isSubmitting}
-              className="block w-full max-w-40 mx-auto text-base md:text-lg py-2 h-12 bg-[#836AB1]"
-            >
-              {form.formState.isSubmitting ? "Submitting..." : "Add Category"}
-            </Button>
+            <div className="py-2 flex flex-col items-center justify-center space-y-2">
+              {preview ? (
+                <img src={preview} alt="Preview" className="h-20 w-20 object-contain" />
+              ) : (
+                <>
+                  <div className="bg-[#7A4B3A] p-3 rounded-full text-white">
+                    <Upload size={24} />
+                  </div>
+                  <span className="text-[#7A4B3A] font-medium">Upload</span>
+                </>
+              )}
+            </div>
           </div>
-        </form>
-      </Form>
+          {errors.icon && <p className="text-red-500 text-sm mt-1">{errors.icon.message}</p>}
+        </div>
+
+        {/* Category Name Section */}
+        <div>
+          <label className="block text-lg font-semibold text-gray-800 mb-2">
+            Category Name
+          </label>
+          <input
+            type="text"
+            placeholder="Type Here..."
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition-all placeholder:text-gray-300"
+            {...register("categoryName", { required: "Category name is required" })}
+          />
+          {errors.categoryName && (
+            <p className="text-red-500 text-sm mt-1">{errors.categoryName.message}</p>
+          )}
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          className="w-full bg-[#F7D081] hover:bg-[#f5c55d] text-[#4A3728] font-bold py-4 rounded-xl transition-colors text-lg"
+        >
+          Publish
+        </button>
+      </form>
     </div>
   );
-}
+};
 
 export default CreateCategory;

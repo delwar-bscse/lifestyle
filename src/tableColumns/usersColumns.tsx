@@ -1,19 +1,11 @@
-import Link from "next/link"
 import { ColumnDef } from "@tanstack/react-table"
-import { PiEyeBold } from "react-icons/pi";
-import { RiDeleteBin2Line } from "react-icons/ri";
-import { MdLockOutline } from "react-icons/md";
 import { TUser } from "@/types/columnTypes";
 import { toast } from "sonner";
+import { HiOutlineLockClosed } from "react-icons/hi2";
 
 const handleDelete = (id: string) => {
   console.log("delete", id);
   toast.success("User deleted successfully");
-};
-
-const handleBlock = (id: string) => {
-  console.log("block", id);
-  toast.success("User blocked successfully");
 };
 
 export const usersColumns: ColumnDef<TUser>[] = [
@@ -39,20 +31,6 @@ export const usersColumns: ColumnDef<TUser>[] = [
     ),
   },
   {
-    accessorKey: "number",
-    header: () => <div className="text-center">Contact No</div>,
-    cell: ({ row }) => (
-      <div className="text-center">{row.getValue("number")}</div>
-    ),
-  },
-  {
-    accessorKey: "location",
-    header: () => <div className="text-center">Location</div>,
-    cell: ({ row }) => (
-      <div className="text-center">{row.getValue("location")}</div>
-    ),
-  },
-  {
     accessorKey: "status",
     header: () => <div className="text-center">Status</div>,
     cell: ({ row }) => (
@@ -64,14 +42,8 @@ export const usersColumns: ColumnDef<TUser>[] = [
     header: () => <div className="text-center">Action</div>,
     cell: ({ row }) => (
       <div className="flex items-center justify-center gap-2">
-        <Link href={`/user-list/${row.getValue("id")}`} className="flex items-center justify-center h-9 w-9 bg-gray-500 hover:bg-gray-600 transition-colors duration-300  cursor-pointer">
-          <PiEyeBold className="text-2xl font-bold text-white transition-colors duration-300" />
-        </Link>
-        <button onClick={() => handleBlock(row.getValue("id")) } className="flex items-center justify-center h-9 w-9 bg-violet-500 hover:bg-violet-600 transition-colors duration-300 cursor-pointer">
-          <MdLockOutline className="text-2xl font-bold text-white transition-colors duration-300" />
-        </button>
-        <button onClick={() => handleDelete(row.getValue("id"))} className="flex items-center justify-center h-9 w-9 bg-red-500 hover:bg-red-600 transition-colors duration-300 cursor-pointer">
-          <RiDeleteBin2Line className="text-2xl font-bold text-white transition-colors duration-300" />
+        <button onClick={() => handleDelete(row.getValue("id"))} className="flex items-center justify-center h-9 w-9  transition-colors duration-300 cursor-pointer">
+          <HiOutlineLockClosed className="text-2xl font-bold text-red-500 transition-colors duration-300" />
         </button>
       </div>
     ),

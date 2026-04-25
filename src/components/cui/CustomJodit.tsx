@@ -61,7 +61,7 @@ const CustomJodit = () => {
         />
       </div>
       <div className="flex justify-end mt-4">
-        <button onClick={handleOnSave} className="inline-block w-100 px-10 py-2 bg-clr hover:bg-clr/90 text-white border border-gray-400 rounded transitionClr">Save</button>
+        <button onClick={handleOnSave} className="inline-block w-100 px-10 py-2 bg-[#FCD978] hover:bg-[#FCD978]/80 text-black border border-[#FCD978] rounded transitionClr">Save</button>
       </div>
     </>
   );

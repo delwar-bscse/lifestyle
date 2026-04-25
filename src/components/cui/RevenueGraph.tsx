@@ -22,19 +22,19 @@ interface TData {
 
 const data: TData[] = [
   {
-    duration: "January",
+    duration: "Jan",
     revenue: 120
   },
   {
-    duration: "February",
+    duration: "Feb",
     revenue: 2000
   },
   {
-    duration: "March",
+    duration: "Mar",
     revenue: 500
   },
   {
-    duration: "April",
+    duration: "Apr",
     revenue: 1000
   },
   {
@@ -42,31 +42,31 @@ const data: TData[] = [
     revenue: 100
   },
   {
-    duration: "June",
+    duration: "Jun",
     revenue: 2100
   },
   {
-    duration: "July",
+    duration: "Jul",
     revenue: 1000
   },
   {
-    duration: "August",
+    duration: "Aug",
     revenue: 2300
   },
   {
-    duration: "September",
+    duration: "Sep",
     revenue: 100
   },
   {
-    duration: "October",
+    duration: "Oct",
     revenue: 1000
   },
   {
-    duration: "November",
+    duration: "Nov",
     revenue: 600
   },
   {
-    duration: "December",
+    duration: "Dec",
     revenue: 800
   },
 ]
@@ -130,8 +130,8 @@ function SubscriptionGraphSuspense() {
           {/* Gradient fill definition */}
           <defs>
             <linearGradient id="gradientColor" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="1%" stopColor="#836AB1" stopOpacity={100} />
-              <stop offset="100%" stopColor="#836AB1" stopOpacity={0.01} />
+              <stop offset="1%" stopColor="#FCC46A" stopOpacity={100} />
+              <stop offset="100%" stopColor="#FCC46A" stopOpacity={0.01} />
             </linearGradient>
           </defs>
 
@@ -139,11 +139,11 @@ function SubscriptionGraphSuspense() {
           <Area
             type="monotone"
             dataKey="revenue"
-            stroke="#836AB1"
+            stroke="#FCC46A"
             strokeWidth={6}
             fill="url(#gradientColor)" // Apply gradient by referencing its ID
             activeDot={{
-              fill: "#836AB1", // Dot fill color
+              fill: "#FCC46A", // Dot fill color
               stroke: "white", // Dot borders color
               strokeWidth: 6, // Dot borders width
               r: 12, // Dot size (radius)

@@ -1,14 +1,14 @@
- 
+
 import React from "react";
-import { FaRegUserCircle } from "react-icons/fa";
-import { LuTarget } from "react-icons/lu";
 import { LuLayoutDashboard } from "react-icons/lu";
-import { FaUserDoctor } from "react-icons/fa6";
-import { PiUserListBold } from "react-icons/pi";
-import { MdLocalHospital } from "react-icons/md";
-import { BiSolidMessageSquareEdit } from "react-icons/bi";
 import { MdOutlinePrivacyTip } from "react-icons/md";
-import { MdOutlinePassword } from "react-icons/md";
+import { PiUserCircleLight } from "react-icons/pi";
+import { LuLayers2 } from "react-icons/lu";
+import { RxTarget } from "react-icons/rx";
+import { PiUserSwitch } from "react-icons/pi";
+import { BsJournalText } from "react-icons/bs";
+import { LuUserRound } from "react-icons/lu";
+import { TfiHeadphoneAlt } from "react-icons/tfi";
 
 export type TMenuItem = {
   id: number;
@@ -27,33 +27,33 @@ export const sidebarData: TMenuItem[] = [
   },
   {
     id: 2,
-    icon: <FaRegUserCircle />,
-    title: "User List",
-    label: "/user-list",
-  },
-  {
-    id: 3,
-    icon: <FaUserDoctor />,
-    title: "Doctor List",
-    label: "/doctor-list",
-  },
-  {
-    id: 4,
-    icon: <PiUserListBold />,
-    title: "Subscriber List",
-    label: "/subscriber-list",
+    icon: <PiUserCircleLight />,
+    title: "User management",
+    label: "/user-management",
   },
   {
     id: 5,
-    icon: <MdLocalHospital />,
-    title: "Health Category",
-    label: "/health-category",
+    icon: <LuLayers2 />,
+    title: "Category Management",
+    label: "/category-management",
   },
   {
     id: 6,
-    icon: <LuTarget />,
-    title: "Subscription",
-    label: "/subscription",
+    icon: <RxTarget />,
+    title: "Subscription Management",
+    label: "/subscription-management",
+  },
+  {
+    id: 3,
+    icon: <PiUserSwitch />,
+    title: "Subscribe User",
+    label: "/subscribe-user",
+  },
+  {
+    id: 4,
+    icon: <TfiHeadphoneAlt />,
+    title: "Support Request",
+    label: "/support-request",
   },
   {
     id: 7,
@@ -63,14 +63,14 @@ export const sidebarData: TMenuItem[] = [
   },
   {
     id: 8,
-    icon: <BiSolidMessageSquareEdit />,
+    icon: <BsJournalText />,
     title: "Terms & Condition",
     label: "/terms-and-condition",
   },
   {
     id: 9,
-    icon: <MdOutlinePassword />,
-    title: "Change Password",
-    label: "/change-password",
+    icon: <LuUserRound />,
+    title: "My Profile",
+    label: "/profile",
   }
 ];
