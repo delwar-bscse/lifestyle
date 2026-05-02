@@ -43,7 +43,7 @@ const Sidebar = () => {
             <Link
               href={item?.label}
               key={item.id}
-              className={`flex gap-2 items-center py-2 px-4 transition-colors duration-300 cursor-pointer ${isItemActive ? 'bg-[#FCD074] text-white' : 'bg-white text-gray-700'}`}
+              className={`flex gap-2 items-center py-2 px-4 transition-colors duration-300 cursor-pointer rounded-md ${isItemActive ? 'bg-[#FCD074] text-[#815146]' : 'bg-white text-[#815146]'}`}
             >
               <span className='font-semibold text-2xl'>{item.icon}</span>
               <span className='text-lg'>{item.title}</span>
@@ -52,12 +52,12 @@ const Sidebar = () => {
         })}
         <button
           onClick={handleLogout}
-          className='flex gap-2 items-center py-2 px-4 hover:bg-red-300 transition-colors duration-300 rounded-md cursor-pointer'
+          className='flex gap-2 items-center py-2 px-4 text-red-500 transition-colors duration-300 rounded-md cursor-pointer hover:text-red-700'
         >
           <span className='font-bold text-2xl'>
             <MdLogout />
           </span>
-          <span className='font-semibold text-lg text-gray-700'>Log Out</span>
+          <span className='font-semibold text-lg'>Log Out</span>
         </button>
       </div>
     </div>
