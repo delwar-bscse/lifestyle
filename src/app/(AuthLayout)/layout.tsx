@@ -10,7 +10,7 @@ export default function AuthLayout({ children }: Readonly<{ children: React.Reac
     <div className="grid grid-cols-2">
       <div className="bg-[#FCD978]">
         <div className="h-screen flex items-center justify-center py-8">
-        {logo && <Image src={logo} width={1200} height={800} alt="dashboard" className="w-auto h-[68px]" />}
+        {logo && <Image src={logo} width={1200} height={800} alt="dashboard" className="w-auto h-[400px]" />}
       </div>
       </div>
       <div className="bg-white h-screen flex items-center justify-center">

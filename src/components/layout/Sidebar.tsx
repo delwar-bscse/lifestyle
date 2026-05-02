@@ -34,7 +34,7 @@ const Sidebar = () => {
   return (
     <div className='px-4'>
       <div className='w-full flex items-center justify-center pt-5 cursor-pointer'>
-        {logo && <Image src={logo} width={1200} height={800} alt="Evio Logo" className='w-auto h-[40px]' />}
+        {logo && <Image src={logo} width={1200} height={800} alt="Evio Logo" className='w-auto h-[80px]' />}
       </div>
       <div className='flex flex-col gap-3 py-8'>
         {sidebarData?.map((item: TMenuItem) => {
